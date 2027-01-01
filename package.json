@@ -5,22 +5,22 @@
   "author": {
     "name": "Minteeq Ahmed",
     "email": "minteeqahmed@gmail.com",
-    "url": "https://github.com/minteeqahmed-png"
+    "url": "https://github.com/Minteeq-Ahmed"
   },
   "maintainers": [
     {
       "name": "Minteeq Ahmed",
       "email": "minteeqahmed@gmail.com",
-      "url": "https://github.com/minteeqahmed-png"
+      "url": "https://github.com/Minteeq-Ahmed"
     }
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/minteeqahmed-png/Codemode.git"
+    "url": "https://github.com/Minteeq-Ahmed/Codemode.git"
   },
-  "homepage": "https://github.com/minteeqahmed-png/Codemode#readme",
+  "homepage": "https://github.com/Minteeq-Ahmed/Codemode#readme",
   "bugs": {
-    "url": "https://github.com/minteeqahmed-png/Codemode/issues"
+    "url": "https://github.com/Minteeq-Ahmed/Codemode/issues"
   },
   "type": "module",
   "bin": {

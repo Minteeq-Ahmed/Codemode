@@ -3,7 +3,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { postOrUpdateCodexPrComment, CODEX_COMMENT_MARKER } from "./codex-review.ts";
 
-const OWNER_LOGIN = "minteeqahmed-png";
+const OWNER_LOGIN = "Minteeq-Ahmed";
 const AUTO_MERGE_HOURS = 24;
 
 interface BacklogCandidate {
@@ -385,12 +385,12 @@ async function maintainRepoAndPullRequests(
 
 /**
  * 24-Hour Owner Review & Auto-Merge Rule (measured from when the ISSUE is created):
- * - Asks `@minteeqahmed-png` one final time on each open PR to check and approve/reject.
- * - If `@minteeqahmed-png` responds (on either the Issue or the PR):
+ * - Asks `@Minteeq-Ahmed` one final time on each open PR to check and approve/reject.
+ * - If `@Minteeq-Ahmed` responds (on either the Issue or the PR):
  *     - `approve` / `merge` / `lgtm` / `APPROVED` review -> merges the PR immediately.
  *     - `reject` / `close` / `CHANGES_REQUESTED` review -> closes the PR immediately.
  *     - `hold` / `wait` -> keeps the PR open without auto-merging.
- * - Otherwise, if `elapsedHours >= 24` since the linked ISSUE was created and `@minteeqahmed-png`
+ * - Otherwise, if `elapsedHours >= 24` since the linked ISSUE was created and `@Minteeq-Ahmed`
  *   has not responded -> auto-merges the PR, closes the linked Issue, and deletes the branch!
  */
 async function processPullRequestGovernance(
@@ -426,7 +426,7 @@ async function processPullRequestGovernance(
       console.log(`  [Auto-Maintain] Marked Draft PR #${pr.number} as Ready for Review.`);
     }
 
-    // Step 2: Run Codex Reviewer Audit before asking @minteeqahmed-png for Step 3 approval
+    // Step 2: Run Codex Reviewer Audit before asking @Minteeq-Ahmed for Step 3 approval
     const codexVerdict = await postOrUpdateCodexPrComment(repo, pr.number, token);
 
     const linkedIssue = findLinkedIssue(pr, pureIssues);
@@ -484,7 +484,7 @@ Please check and approve this Pull Request (linked to **${timerSourceLabel}** cr
       console.log(`  [Governance] Posted final approval prompt for @${OWNER_LOGIN} on PR #${pr.number}`);
     }
 
-    // 2. Check if owner (@minteeqahmed-png) responded via review or a human command comment (on Issue or PR)
+    // 2. Check if owner (@Minteeq-Ahmed) responded via review or a human command comment (on Issue or PR)
     const combinedComments = [...issueComments, ...prComments];
     const ownerComments = combinedComments.filter((c) => {
       const body = c.body ?? "";
@@ -585,7 +585,7 @@ Please check and approve this Pull Request (linked to **${timerSourceLabel}** cr
 async function main() {
   const dryRun = process.argv.includes("--dry-run");
   const maxNewIssues = Number(process.env.MAX_NEW_ISSUES ?? "10");
-  const repo = process.env.GITHUB_REPOSITORY ?? "minteeqahmed-png/Codemode";
+  const repo = process.env.GITHUB_REPOSITORY ?? "Minteeq-Ahmed/Codemode";
   const token = process.env.GITHUB_TOKEN;
 
   const files = await readProjectFiles();

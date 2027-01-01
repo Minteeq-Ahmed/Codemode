@@ -11,14 +11,14 @@ This repository enforces a structured **Two-Step Verification Workflow** before 
    - Sandbox security & policy enforcement (no unvalidated execution or timeouts).
    - Zero-dependency footprint.
    - Strict TypeScript types (no unchecked `any`).
-3. **Step 3 (Owner Approval):** The maintainer (@minteeqahmed-png) inspects the Codex review scorecard and gives the final approval (`approve` / `reject`).
+3. **Step 3 (Owner Approval):** The maintainer (@Minteeq-Ahmed) inspects the Codex review scorecard and gives the final approval (`approve` / `reject`).
 
 This file provides context, commands, and architectural rules for AI coding agents (including Antigravity and Google **Jules**) working on **Codemode**.
 
 ## Project Overview
 **Codemode** (`codemode`) turns massive OpenAPI v3 specifications (Cloudflare, GitHub, Stripe, Kubernetes, Jira) into a 2-tool **Code Mode MCP Server** (`search` + `execute`) with 99.7% fewer prompt tokens and sandboxed security guardrails.
 
-- **Sole Owner & Maintainer**: Minteeq Ahmed (`@minteeqahmed-png`)
+- **Sole Owner & Maintainer**: Minteeq Ahmed (`@Minteeq-Ahmed`)
 - **Runtime**: Node.js 24+ (supports native TypeScript execution via `node src/server.ts`)
 
 ## Key Files

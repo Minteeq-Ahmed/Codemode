@@ -1,6 +1,6 @@
 # Codemode
 
-[![CI & Policy Benchmark](https://github.com/minteeqahmed-png/Codemode/actions/workflows/ci.yml/badge.svg)](https://github.com/minteeqahmed-png/Codemode/actions/workflows/ci.yml)
+[![CI & Policy Benchmark](https://github.com/Minteeq-Ahmed/Codemode/actions/workflows/ci.yml/badge.svg)](https://github.com/Minteeq-Ahmed/Codemode/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 
 Turn **any** large OpenAPI v3 or Swagger 2.0 specification (Cloudflare, GitHub, Stripe, Kubernetes, OpenAI, Slack, DigitalOcean, Jira) into a zero-dependency 2-tool **Code Mode MCP Server** (`search` + `execute`) with **99.7% fewer tokens**, resolved TypeScript type hints, async VM isolation, and built-in policy auditing.
@@ -116,8 +116,8 @@ return await api.request("GET", "/zones");
 
 ## Author & Maintainer
 
-Created and solely maintained by **Minteeq Ahmed** ([@minteeqahmed-png](https://github.com/minteeqahmed-png)).
+Created and solely maintained by **Minteeq Ahmed** ([@Minteeq-Ahmed](https://github.com/Minteeq-Ahmed)).
 
 ## License
 
-MIT © [Minteeq Ahmed](https://github.com/minteeqahmed-png)
+MIT © [Minteeq Ahmed](https://github.com/Minteeq-Ahmed)

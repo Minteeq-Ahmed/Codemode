@@ -14,7 +14,7 @@ export const CODEX_COMMENT_MARKER = "<!-- codex-review-scorecard -->";
  * Step 2 — Codex Review Engine:
  * Performs deep static, security, and architectural analysis on a PR diff
  * (plus AI diff review via OPENAI_API_KEY or GEMINI_API_KEY when available)
- * before handing off to @minteeqahmed-png for Step 3 final approval.
+ * before handing off to @Minteeq-Ahmed for Step 3 final approval.
  */
 export async function runCodexReview(
   prDiff: string,
@@ -227,8 +227,8 @@ export async function runCodexReview(
     status === "FAILED"
       ? "Codex Step 2 review detected blocking issues (such as merge conflicts or security violations) that must be resolved before approval."
       : status === "WARNING"
-      ? "Codex Step 2 review passed all security checks with minor type/style suggestions for @minteeqahmed-png."
-      : "Codex Step 2 review passed all 6 architectural, security, and mergeability checks! Ready for @minteeqahmed-png's final approval.";
+      ? "Codex Step 2 review passed all security checks with minor type/style suggestions for @Minteeq-Ahmed."
+      : "Codex Step 2 review passed all 6 architectural, security, and mergeability checks! Ready for @Minteeq-Ahmed's final approval.";
 
   return { status, summary, checks, suggestions };
 }
@@ -271,13 +271,13 @@ export async function postOrUpdateCodexPrComment(
       : "❌ **ACTION REQUIRED — Blocked Until Fixed**";
 
   const commentBody = `${CODEX_COMMENT_MARKER}
-### 🤖 Two-Step Verification Scorecard (Step 1: Antigravity ➔ Step 2: Codex ➔ Step 3: @minteeqahmed-png)
+### 🤖 Two-Step Verification Scorecard (Step 1: Antigravity ➔ Step 2: Codex ➔ Step 3: @Minteeq-Ahmed)
 
 | Stage | Agent / Gatekeeper | Status |
 | :--- | :--- | :--- |
 | **Step 1: Implementation & Build** | **Antigravity Agent** | ✅ Code & 500-Endpoint Benchmark Verified |
 | **Step 2: Second-Check Audit** | **Codex Reviewer** | ${badge} |
-| **Step 3: Final Decision** | **@minteeqahmed-png** *(Sole Maintainer)* | ⏳ Awaiting Your Command (\`approve\` / \`reject\` / \`hold\`) |
+| **Step 3: Final Decision** | **@Minteeq-Ahmed** *(Sole Maintainer)* | ⏳ Awaiting Your Command (\`approve\` / \`reject\` / \`hold\`) |
 
 #### 📋 Step 2 Verdict from Codex
 > ${review.summary}
@@ -285,9 +285,9 @@ export async function postOrUpdateCodexPrComment(
 #### 🔍 Automated Security & Architecture Checks
 ${review.checks.map((c) => `- ${c.passed ? "✅" : "❌"} **${c.name}**: ${c.message}`).join("\n")}
 
-${review.suggestions.length > 0 ? `#### 💡 Codex Notes for @minteeqahmed-png\n${review.suggestions.map((s) => `- ${s}`).join("\n")}\n` : ""}
+${review.suggestions.length > 0 ? `#### 💡 Codex Notes for @Minteeq-Ahmed\n${review.suggestions.map((s) => `- ${s}`).join("\n")}\n` : ""}
 ---
-**Step 3 — Your Move (@minteeqahmed-png):**
+**Step 3 — Your Move (@Minteeq-Ahmed):**
 Reply **\`approve\`** to squash-merge immediately, **\`reject\`** to close, or **\`hold\`** to pause the 24-hour issue auto-merge timer.`;
 
   const commentsRes = await fetch(
@@ -323,7 +323,7 @@ Reply **\`approve\`** to squash-merge immediately, **\`reject\`** to close, or *
 async function main() {
   const prNumber = process.env.PR_NUMBER;
   const token = process.env.GITHUB_TOKEN;
-  const repo = process.env.GITHUB_REPOSITORY ?? "minteeqahmed-png/Codemode";
+  const repo = process.env.GITHUB_REPOSITORY ?? "Minteeq-Ahmed/Codemode";
 
   if (!prNumber || !token) {
     console.log("Local test mode: Running Codex Step 2 review dry-run on latest commit diff...");
